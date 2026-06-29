@@ -1,0 +1,865 @@
+SuspendedMatterSurvey（悬浮物调查表）
+悬浮物调查表用于记录海洋观测中悬浮物相关的数据。以下是该表中每个字段的含义：
+ Identifier: 字符串类型，唯一标识每条记录的数据主键。
+ MaxElementValue: 浮点数类型，表示观测中悬浮物的最大值。
+ MinElementValue: 浮点数类型，表示观测中悬浮物的最小值。
+ Level: 字符串类型，表示该观测数据所处的级别分类。
+ Longitude: 浮点数类型，表示观测点的经度。
+ Latitude: 浮点数类型，表示观测点的纬度。
+ StationNumber: 字符串类型，表示观测站点的编号。
+ ObservationTime: 日期类型，表示观测数据采集的时间。
+ ObservationLayerDepth: 字符串类型，表示观测所处的层深。/
+
+TerritorialSeaBaselinePoints（领海基点）
+该表用于记录国家划定的领海基点信息，主要用于确定海洋主权范围。
+ Identifier: 字符串类型，唯一标识基点的主键。
+ Name: 字符串类型，基点的名称。
+ Country: 字符串类型，基点所属的国家。
+ Longitude: 浮点数类型，基点的经度坐标。
+ Latitude: 浮点数类型，基点的纬度坐标。
+ PublicationDate: 日期类型，基点数据公布的时间。
+ DataSource: 字符串类型，基点信息的来源。/
+
+TerritorialSeaBaselines（领海基线）
+该表用于记录领海基线的信息，是划定领海范围的重要依据。
+ Identifier: 字符串类型，唯一标识每条基线的主键。
+ Name: 字符串类型，基线名称。
+ Country: 字符串类型，所属国家。
+ PublicationDate: 日期类型，数据公布的日期。
+ DataSource: 字符串类型，基线数据的来源。
+ Level: 字符串类型，基线的行政级别或类别。
+ CompetentDepartment: 字符串类型，管理该基线的主管部门。/
+
+TidalEnergy（潮汐能）
+该表用于记录不同时间和区域的潮汐能功率密度数据。
+ Identifier: 字符串类型，唯一标识每条记录。
+ MaxTidalEnergyPowerDensity: 浮点数类型，潮汐能功率密度的最大值。
+ MinTidalEnergyPowerDensity: 浮点数类型，潮汐能功率密度的最小值。
+ ObservationTime: 日期类型，数据观测时间。
+ BelongingSeaArea: 字符串类型，观测点所属的海区。
+ DataSource: 字符串类型，数据来源。/	
+
+TransparencyAndWaterColor（海水体透明度与水色）
+该表用于记录海水的透明度、水色以及其他与观测点相关的数据。
+ Identifier: 字符串类型，唯一标识一条记录。
+ Transparency: 浮点数类型，表示海水的透明度。
+ WaterColor: 字符串类型，表示水色（如绿色、蓝色等）。
+ SeaCondition: 字符串类型，观测点的海况描述。
+ Longitude: 浮点数类型，经度信息。
+ Latitude: 浮点数类型，纬度信息。
+ StationNumber: 字符串类型，站点编号。
+ WaterDepth: 浮点数类型，表示观测点水深。
+ ObservationTime: 日期类型，观测的时间。/
+
+UpperAirMeteorology（高空气象）
+该表用于记录高空层的大气要素观测数据。
+ Identifier: 字符串类型，记录的唯一标识符。
+ UpperAirPressure: 浮点数类型，高空气压值。
+ Temperature: 浮点数类型，温度。
+ RelativeHumidity: 浮点数类型，相对湿度。
+ DewPoint: 浮点数类型，露点温度。
+ WindDirection: 字符串类型，风向信息。
+ WindSpeed: 浮点数类型，风速值。
+ ObservationTime: 日期类型，观测时间。
+ Longitude: 浮点数类型，经度。
+ Latitude: 浮点数类型，纬度。/
+
+WaterDepthPoints（水深点）
+该表用于记录具体观测点的水深信息。
+ Identifier: 字符串类型，记录标识符。
+ Type: 字符串类型，记录的类型分类。
+ Scale: 字符串类型，记录使用的比例尺。
+ Longitude: 浮点数类型，经度。
+ Latitude: 浮点数类型，纬度。
+ WaterDepth: 浮点数类型，水深值。
+ ObservationTime: 日期类型，观测时间。/
+
+WaterLevel（水位）
+该表记录不同站点在不同时间的水位数据及相关环境数据。
+ Identifier: 字符串类型，唯一标识。
+ WaterLevelValue: 浮点数类型，水位值。
+ TotalPressure: 浮点数类型，总压强。
+ OnSiteWaterTemperature: 浮点数类型，现场水温。
+ OnSiteAtmosphericPressure: 浮点数类型，现场气压。
+ Longitude: 浮点数类型，经度。
+ Latitude: 浮点数类型，纬度。
+ StationNumber: 字符串类型，站号。
+ ObservationTime: 日期类型，观测时间。/
+
+WaveEnergy（波浪能）
+该表记录海洋波浪能功率密度的观测数据。
+ Identifier: 字符串类型，记录唯一标识。
+ MaxWavePowerDensity: 浮点数类型，波浪能功率密度最大值。
+ MinWavePowerDensity: 浮点数类型，波浪能功率密度最小值。
+ ObservationTime: 日期类型，观测时间。
+ BelongingSeaArea: 字符串类型，所属海区。
+ DataSource: 字符串类型，数据来源。/
+
+Wetlands（湿地）
+该表记录各类湿地的基本信息及保护状态。
+ Identifier: 字符串类型，唯一标识符。
+ PlotNumber: 字符串类型，图斑编号。
+ WetlandType: 字符串类型，湿地类型（如沼泽、滩涂等）。
+ ConservationObjective: 字符串类型，保护目标。
+ Level: 字符串类型，等级（如国家级、省级）。
+ Area: 浮点数类型，面积大小。
+ Province: 字符串类型，所属省份。
+ ObservationTime: 日期类型，观测时间（可为空）。/
+
+
+浮游动物表（Zooplankton）
+浮游动物表用于记录特定时间和海域中浮游动物的种类及其密度等信息。以下是该表中每个字段的含义：
+ Identifier: 这是一个字符串类型的字段，用作记录的唯一标识符（主键）。
+ ZooplanktonType: 字符串类型，表示浮游动物的种类。
+ ZooplanktonDensity: 浮点数类型，表示浮游动物的单位密度。
+ ObservationTime: 日期类型，记录观测浮游动物的时间。
+ BelongingSeaArea: 字符串类型，表示观测所处的海域名称。
+ DataSource: 字符串类型，记录数据的来源渠道或采集单位。/
+
+
+盐差能表（SalinityGradientEnergy）
+记录海水盐度梯度所产生的能源功率数据及其地理位置。
+  Identifier: 字符串类型，标识码。
+  Name: 字符串类型，名称。
+  Code: 字符串类型，代码。
+  SalinityGradientPower: 浮点数，盐差能功率。
+  Longitude: 浮点数，经度。
+  Latitude: 浮点数，纬度。
+  DataSource: 字符串类型，数据来源。
+  ObservationTime: 日期类型，观测时间。/
+
+ 近海风能表（OffshoreWindEnergy）
+记录近海风能功率密度的最大值和最小值及其观测信息。
+  Identifier: 字符串类型，标识码。
+  MaxOceanWindPowerDensity: 浮点数，最大风能功率密度。
+  MinOceanWindPowerDensity: 浮点数，最小风能功率密度。
+  ObservationTime: 日期类型，观测时间。
+  BelongingSeaArea: 字符串类型，所属海区。
+  DataSource: 字符串类型，数据来源。/
+
+ 浮游植物表（Phytoplankton）
+记录浮游植物的种类、密度以及所属海区。
+  Identifier: 字符串类型，标识码。
+  PhytoplanktonType: 字符串类型，浮游植物类型。
+  PhytoplanktonDensity: 浮点数，浮游植物密度。
+  ObservationTime: 日期类型，观测时间。
+  BelongingSeaArea: 字符串类型，所属海区。
+  DataSource: 字符串类型，数据来源。/
+
+省界线表（ProvincialDemarcationLines）
+记录省级行政区域之间的界线名称和数据来源。
+  Identifier: 字符串类型，标识码。
+  BoundaryName: 字符串类型，界线名称。
+  DataSource: 字符串类型，数据来源。/
+
+珍稀濒危物种表（RareAndEndangeredSpecies）
+记录各类珍稀濒危物种的信息，包括名称、类型、保护目标等。
+  Identifier: 字符串类型，标识码。
+  Name: 字符串类型，物种名称。
+  Type: 字符串类型，物种类型。
+  ConservationGoal: 字符串类型，保护目标。
+  Province: 字符串类型，省份。
+  DataSource: 字符串类型，数据来源。
+  City: 字符串类型，城市。
+  ObservationTime: 日期类型，观测时间。/
+
+用海监测数据表（SeaUsageMonitoringData）
+记录各地的用海方式、类型和新增用海面积等信息。
+  Identifier: 字符串类型，标识码。
+  WaysOfUsingTheSea: 字符串类型，用海方式。
+  SeaUseTypeCoding: 字符串类型，用海类型编码。
+   NewSeaAreaAddedSeaUseTypeCoding: 浮点数，新增用海面积。
+  Province: 字符串类型，省。
+  City: 字符串类型，市。
+  ObservationTime: 日期类型，观测时间。/
+
+海草床表（SeagrassBed）
+记录海草床的名称、面积、备注及所属区域。
+  Identifier: 字符串类型，标识码。
+  Name: 字符串类型，名称。
+  Area: 浮点数，面积。
+  Province: 字符串类型，省。
+  Remarks: 字符串类型，备注。
+  DataSource: 字符串类型，数据来源。
+  City: 字符串类型，市。
+  County: 字符串类型，县。
+  ObservationTime: 日期类型，观测时间。/
+
+海表照度表（SeaSurfaceIlluminance）
+记录海面表层照度与对应经纬度、观测时间等信息。
+  Identifier: 字符串类型，标识码。
+  SurfaceIlluminance: 浮点数，表面照度。
+  Longitude: 浮点数，经度。
+  Latitude: 浮点数，纬度。
+  ObservationTime: 日期类型，观测时间。/
+
+海表气象表（SeaSurfaceMeteorology）
+记录海面气象条件，包括能见度、云量、风速风向等。
+  Identifier: 字符串类型，标识码。
+  SeaSurfaceEffectiveVisibility: 浮点数，有效能见度。
+  SeaSurfaceMinimumVisibility: 浮点数，最小能见度。
+  TotalCloudCover: 字符串类型，总云量。
+  LowCloudCover: 字符串类型，低云量。
+  CloudShape: 字符串类型，云状。
+  WindDirection: 字符串类型，风向。
+  WindSpeed: 浮点数，风速。
+  ObservationTime: 日期类型，观测时间。
+  Longitude: 浮点数，经度。
+  Latitude: 浮点数，纬度。/
+
+ 海水声速表（SeawaterSoundSpeed）
+记录海水声速的计算值与实测值及其温盐参数。
+  Identifier: 字符串类型，标识码。
+  CalculatedSoundSpeed: 浮点数，计算声速。
+  MeasuredSoundSpeed: 浮点数，实测声速。
+  Temperature: 浮点数，温度。
+  Salinity: 浮点数，盐度。
+  StationNumber: 字符串类型，站号。
+  ObservationTime: 日期类型，观测时间。
+  Longitude: 浮点数，经度。
+  Latitude: 浮点数，纬度。/
+
+海水温盐数据表（SeawaterTemperatureSalinity）
+记录海水的温度、盐度、露点湿度及其空间位置与观测信息。
+Identifier: 字符串类型，标识码。
+Temperature: 浮点数，海水温度。
+DewPointHumidity: 浮点数，露点湿度。
+Longitude: 浮点数，经度。
+Latitude: 浮点数，纬度。
+Salinity: 浮点数，盐度。
+StationNumber: 字符串类型，站号。
+WaterDepth: 浮点数，水深。
+ObservationTime: 日期类型，观测时间。/
+
+海底声学沉积物声衰减表（SubmarineAcousticSedimentAttenuation）
+记录沉积物声衰减特性数据及观测点地理信息。
+Identifier: 字符串类型，标识码。
+SoundAttenuationCoefficient: 浮点数，声衰减系数。
+SoundWaveFrequency: 浮点数，声波频率。
+SedimentThickness: 浮点数，沉积物厚度。
+WaterDepth: 浮点数，水深。
+SeaCondition: 浮点数，海况等级。
+ObservationTime: 日期类型，观测时间。
+Longitude: 浮点数，经度。
+Latitude: 浮点数，纬度。/
+
+海底声学沉积物声速表（SubmarineAcousticSedimentSoundSpeed）
+记录海底沉积物声速特性及环境参数。
+Identifier: 字符串类型，标识码。
+SoundSpeed: 浮点数，声速。
+SoundWaveFrequency: 浮点数，声波频率。
+SedimentThickness: 浮点数，沉积物厚度。
+WaterDepth: 浮点数，水深。
+SeaCondition: 浮点数，海况等级。
+ObservationTime: 日期类型，观测时间。
+Longitude: 浮点数，经度。
+Latitude: 浮点数，纬度。/
+
+海底化学元素表（SubmarineChemicalElements）
+记录海底化学元素的浓度范围及其测站位置。
+Identifier: 字符串类型，标识码。
+MaxElementValue: 浮点数，要素最大值。
+MinElementValue: 浮点数，要素最小值。
+Grade: 字符串类型，级别。
+Longitude: 浮点数，经度。
+Latitude: 浮点数，纬度。
+StationNumber: 字符串类型，站号。
+ObservationTime: 日期类型，观测时间。/
+
+海底金属矿产表（SubmarineMetalMines）
+记录海底金属矿产的资源储量、分布面积及开采情况。
+Identifier: 字符串类型，标识码。
+ResourceReserves: 浮点数，资源储量。
+DistributionArea: 浮点数，分布面积。
+ObservationTime: 日期类型，观测时间。
+BelongingSeaArea: 字符串类型，所属海区。
+MiningStatus: 字符串类型，开采状态。
+DataSource: 字符串类型，数据来源。/
+
+海底油气资源表（SubmarineOilAndGas）
+记录海底油气资源的储量与分布及其数据来源。
+Identifier: 字符串类型，标识码。
+ResourceReserves: 浮点数，资源储量。
+DistributionArea: 浮点数，分布面积。
+ObservationTime: 日期类型，观测时间。
+BelongingSeaArea: 字符串类型，所属海区。
+DataSource: 字符串类型，数据来源。/
+
+海底磷矿资源表（SubmarinePhosphateMines）
+记录海底磷矿资源的储量、分布和所属海区。
+Identifier: 字符串类型，标识码。
+ResourceReserves: 浮点数，资源储量。
+DistributionArea: 浮点数，分布面积。
+ObservationTime: 日期类型，观测时间。
+BelongingSeaArea: 字符串类型，所属海区。
+DataSource: 字符串类型，数据来源。/
+
+海底沉积物粒度表（SubmarineSedimentGrainSize）
+记录海底沉积物粒度范围、级别和采样位置。
+Identifier: 字符串类型，标识码。
+MaxGrainSize: 字符串类型，粒度最大值。
+MinGrainSize: 字符串类型，粒度最小值。
+Grade: 字符串类型，级别。
+Longitude: 浮点数，经度。
+Latitude: 浮点数，纬度。
+StationNumber: 字符串类型，站号。
+ObservationTime: 日期类型，观测时间。/
+
+海底沉积物类型表（SubmarineSedimentTypes）
+记录海底沉积物的种类及其空间位置。
+Identifier: 字符串类型，标识码。
+SedimentType: 字符串类型，沉积物类型。
+Longitude: 浮点数，经度。
+Latitude: 浮点数，纬度。
+StationNumber: 字符串类型，站号。
+ObservationTime: 日期类型，观测时间。/
+
+悬浮体剖面表（SuspendedMatterSection）
+记录水体中悬浮物的要素值、深度及其测点位置。
+Identifier: 字符串类型，标识码。
+ElementValue: 浮点数，要素值。
+StationNumber: 字符串类型，站号。
+Longitude: 浮点数，经度。
+Latitude: 浮点数，纬度。
+ObservationLayerDepth: 字符串类型，观测深度。
+ObservationTime: 日期类型，观测时间。/
+
+海岛表（Island）
+记录海岛的基本信息，包括名称、类型、面积以及所处行政区域等。
+  Identifier: 字符串类型，标识码。
+  IslandName: 字符串类型，海岛名称。
+  IslandType: 字符串类型，海岛类型。
+  IslandArea: 浮点数，海岛面积。
+  Province: 字符串类型，所属省。
+  City: 字符串类型，所属市。
+  County: 字符串类型，所属县。
+  ObservationTime: 日期类型，观测时间。/
+
+海岛使用监测数据表（IslandUsageMonitoringData）
+记录海岛使用情况，特别是新增用岛面积及其所属区域。
+  Identifier: 字符串类型，标识码。
+  IslandName: 字符串类型，海岛名称。
+  IslandCode: 字符串类型，海岛代码。
+  NewlyIncreasedIslandUsageArea: 浮点数，新增用岛面积。
+  Province: 字符串类型，所属省。
+  City: 字符串类型，所属市。
+  ObservationTime: 日期类型，观测时间。/
+
+等深线表（Isobath）
+记录不同深度的等深线数值及其采集位置。
+  Identifier: 字符串类型，标识码。
+  Type: 字符串类型，等深线类别。
+  Scale: 字符串类型，图幅比例尺。
+  WaterDepth: 浮点数，水深值。
+  ObservationTime: 日期类型，观测时间。
+  DataSource: 字符串类型，数据来源。
+  Longitude: 浮点数，经度。
+  Latitude: 浮点数，纬度。/
+
+陆地地名注记表（LandPlaceNameAnnotations）
+记录陆地地名及其历史与现用名称注记信息。
+  Identifier: 字符串类型，标识码。
+  Name: 字符串类型，名称。
+  Category: 字符串类型，地名类别。
+  CurrentName: 字符串类型，现用名称。
+  Pinyin: 字符串类型，拼音。
+  DataSource: 字符串类型，数据来源。
+  ObservationTime: 日期类型，观测时间。/
+
+主功能区划表（MainFunctionalPlanning）
+存储海洋空间主功能区划信息。
+  Identifier: 字符串类型，标识码。
+  FunctionalAreaName: 字符串类型，功能区名称。
+  FunctionalAreaType: 字符串类型，功能区类型。
+  Province: 字符串类型，所属省份。
+  BelongingSeaArea: 字符串类型，所属海域。
+  DataSource: 字符串类型，数据来源。
+  ObservationTime: 日期类型，观测时间。/
+
+红树林表（MangroveForests）
+记录红树林分布、面积以及是否近期修复等信息。
+  Identifier: 字符串类型，标识码。
+  PlotNumber: 字符串类型，图斑编号。
+  Area: 浮点数，面积。
+  Province: 字符串类型，省份。
+  RecentRestoration: 字符串类型，近期修复情况。
+  City: 字符串类型，市。
+  County: 字符串类型，县。
+  ObservationTime: 日期类型，观测时间。/
+
+海域信息表（MarineAreas）
+包含海域的水质、生物生态状况及利用情况等信息。
+  Identifier: 字符串类型，标识码。
+  AreaName: 字符串类型，海域名称。
+  SeawaterQuality: 字符串类型，海水水质状况。
+  MarineEcosystemStatus: 字符串类型，海洋生态状况。
+  ProtectionAndDevelopment: 字符串类型，保护与利用情况。
+  ObservationTime: 日期类型，观测时间。/
+
+海域使用数据表（MarineAreaUtilizationData）
+记录海域具体使用方式、用途及对应项目编号。
+  Identifier: 字符串类型，标识码。
+  UsageMethod: 字符串类型，使用方式。
+  NewUsageMethodName: 字符串类型，新使用方式名称。
+  SpecificPurpose: 字符串类型，具体用途。
+  ProjectID: 整数类型，项目ID。
+  ProjectLocationID: 整数类型，项目位置ID。
+  ObservationTime: 日期类型，观测时间。/
+
+海洋生态红线表（MarineEcologicalRedline）
+用于记录海洋生态红线名称、类型及面积等信息。
+  Identifier: 字符串类型，标识码。
+  RedlineName: 字符串类型，红线名称。
+  RedlineType: 字符串类型，红线类型。
+  Area: 浮点数，红线控制面积。
+  NatureReserveName: 字符串类型，关联自然保护地名称。
+  DataSource: 字符串类型，数据来源。
+  ObservationTime: 日期类型，观测时间。/
+
+海洋生态修复项目表（MarineEcologicalRestorationProjects）
+记录各类海洋生态修复项目的基本情况和修复内容。
+  Identifier: 字符串类型，标识码。
+  ProjectName: 字符串类型，项目名称。
+  Province: 字符串类型，所属省份。
+  ObservationTime: 日期类型，观测时间。
+  MainRestorationContent: 字符串类型，主要修复内容。
+  DataSource: 字符串类型，数据来源。
+  City: 字符串类型，城市。
+  County: 字符串类型，县区。/
+
+海洋生态分区表（MarineEcologicalZoning）
+记录海洋生态分区的名称、级别及其编码等信息。
+  Identifier: 字符串类型，标识码。
+  ZoneName: 字符串类型，分区名称。
+  ZoneLevel: 字符串类型，分区级别。
+  ZoneCode: 字符串类型，分区编码。
+  DataSource: 字符串类型，数据来源。
+  ObservationTime: 日期类型，观测时间。/
+
+海洋要素表（MarineElements）
+记录海洋相关要素的名称、类别及地理位置信息。
+  Identifier: 字符串类型，标识码。
+  Name: 字符串类型，名称。
+  Category: 字符串类型，类别。
+  Longitude: 浮点数，经度。
+  Latitude: 浮点数，纬度。
+  DataSource: 字符串类型，数据来源。
+  ObservationTime: 日期类型，观测时间。/
+
+海洋环境噪声表（MarineEnvironmentalNoise）
+记录海洋环境中的噪声参数以及相关水文、气象信息。
+  Identifier: 字符串类型，标识码。
+  NoiseBandSoundPressureLevel: 浮点数，噪声频带声压级。
+  NoiseSoundPressureSpectrumLevel: 浮点数，噪声声压谱级。
+  FlowVelocity: 浮点数，流速。
+  FlowDirection: 字符串类型，流向。
+  SeaCondition: 字符串类型，海况。
+  WindSpeed: 浮点数，风速。
+  ObservationTime: 日期类型，观测时间。
+  Longitude: 浮点数，经度。
+  Latitude: 浮点数，纬度。/
+
+海洋功能区划表（MarineFunctionalZoning）
+记录各海洋功能区的名称、类型、面积与所属省份等信息。
+  Identifier: 字符串类型，标识码。
+  FunctionalZoneName: 字符串类型，功能区名称。
+  FunctionalZoneType: 字符串类型，功能区类型。
+  Area: 浮点数，面积。
+  ShorelineLength: 浮点数，岸线长度。
+  Province: 字符串类型，所属省份。
+  ObservationTime: 日期类型，观测时间。/
+
+海洋重力表（MarineGravity）
+记录船舶在测量过程中采集的重力值和相关异常值。
+  Identifier: 字符串类型，标识码。
+  Speed: 浮点数，航速。
+  Course: 字符串类型，航向。
+  NormalGravityValue: 浮点数，正常重力值。
+  SpatialAnomalyValue: 浮点数，空间异常值。
+  BouguerAnomalyValue: 浮点数，布格异常值。
+  ObservationTime: 日期类型，观测时间。
+  Longitude: 浮点数，经度。
+  Latitude: 浮点数，纬度。/
+
+海洋发光现象表（MarineLuminescence）
+记录海洋中观察到的发光现象，包括强度和位置等。
+  Identifier: 字符串类型，标识码。
+  LuminescenceType: 字符串类型，发光类型。
+  LuminescenceIntensity: 字符串类型，发光强度。
+  SeaCondition: 字符串类型，海况。
+  Longitude: 浮点数，经度。
+  Latitude: 浮点数，纬度。
+  StationNumber: 字符串类型，站号。
+  WaterDepth: 浮点数，水深。
+  ObservationTime: 日期类型，观测时间。/
+
+海洋磁力表（MarineMagnetism）
+记录地磁数据及其异常值，常用于地质与海洋探测。
+  Identifier: 字符串类型，标识码。
+  VoyageNumber: 字符串类型，航次号。
+  Speed: 浮点数，航速。
+  Course: 字符串类型，航向。
+  TotalMagneticFieldValue: 浮点数，总磁场值。
+  NormalGeomagneticValue: 浮点数，地磁正常值。
+  GeomagneticAnomalyValue: 浮点数，地磁异常值。
+  ObservationTime: 日期类型，观测时间。
+  Longitude: 浮点数，经度。
+  Latitude: 浮点数，纬度。/
+
+海洋保护区表（MarineProtectedAreas）
+记录各类海洋保护区的基本信息、类型、保护对象等。
+  Identifier: 字符串类型，标识码。
+  FunctionalZoneName: 字符串类型，功能分区名称。
+  ReserveName: 字符串类型，保护区名称。
+  Type: 字符串类型，类型。
+  ProtectionObject: 字符串类型，保护对象。
+  Level: 字符串类型，级别。
+  AdministrativeDepartment: 字符串类型，主管部门。
+  ObservationTime: 日期类型，观测时间。/
+
+海洋声能传播损失表（MarineSoundEnergyPropagationLoss）
+记录水下声传播过程中的路径与损失情况。
+  Identifier: 字符串类型，标识码。
+  DistanceBetweenTransmitterAndReceiver: 浮点数，发射点与接收点的距离。
+  SoundSourceDepth: 浮点数，声源深度。
+  ObservationTime: 日期类型，观测时间。
+  LaunchPositionLongitude: 浮点数，发射位置经度。
+  LaunchPositionLatitude: 浮点数，发射位置纬度。
+  WaterDepthAtTheLaunchPosition: 浮点数，发射点水深。
+  ReceivingPositionLongitude: 浮点数，接收位置经度。
+  ReceivingPositionLatitude: 浮点数，接收位置纬度。
+  ReceivingPositionWaterDepth: 浮点数，接收位置水深。
+  SoundPropagationLoss: 浮点数，声传播损失。/
+
+海洋旅游资源表（MarineTourismResources）
+记录海洋旅游资源的名称、类型和所在区域。
+  Identifier: 字符串类型，标识码。
+  LandscapeName: 字符串类型，景观名称。
+  Type: 字符串类型，旅游资源类型。
+  Province: 字符串类型，所属省。
+  City: 字符串类型，所属市。
+  County: 字符串类型，所属县。/
+
+海上丝绸之路航道潮流预报站表（MaritimeSilkRoadChannelTideForecastStations）
+记录海上丝绸之路航道的潮流预报站点信息，包括中英文名称、位置及数据来源。
+  Identifier: 字符串类型，实体唯一的标识代码。
+  StandardName: 字符串类型，标准名称。
+  EnglishName: 字符串类型，英文名称。
+  BelongingSeaArea: 字符串类型，站点所属海域。
+  Longitude: 浮点数，站点经度位置。
+  Latitude: 浮点数，站点纬度位置。
+  DataSource: 字符串类型，数据来源。
+  ObservationTime: 日期类型，观测时间。/
+
+海上丝绸之路港口潮汐预报站表（MaritimeSilkRoadPortTideForecastStations）
+记录海上丝绸之路港口潮汐预报站点的标准名称、英文名称、位置及海域信息。
+  Identifier: 字符串类型，实体唯一的标识代码。
+  StandardName: 字符串类型，标准名称。
+  EnglishName: 字符串类型，英文名称。
+  BelongingSeaArea: 字符串类型，所属海域。
+  Longitude: 浮点数，经度。
+  Latitude: 浮点数，纬度。
+  DataSource: 字符串类型，数据来源。
+  ObservationTime: 日期类型，观测时间。/
+
+海洋微生物表（Microorganisms）
+记录海洋微生物的类型、密度及所属海区等观测数据。
+  Identifier: 字符串类型，标识码。
+  MicroorganismType: 字符串类型，微生物类型。
+  MicroorganismDensity: 浮点数，微生物密度。
+  ObservationTime: 日期类型，观测时间。
+  BelongingSeaArea: 字符串类型，所属海区。
+  DataSource: 字符串类型，数据来源。/
+
+游泳动物表（Nekton）
+记录游泳类海洋动物的种类与密度等观测信息。
+  Identifier: 字符串类型，标识码。
+  NektonType: 字符串类型，游泳动物类型。
+  NektonDensity: 浮点数，游泳动物密度。
+  ObservationTime: 日期类型，观测时间。
+  BelongingSeaArea: 字符串类型，所属海区。
+  DataSource: 字符串类型，数据来源。/
+
+海洋浮标表（OceanBuoys）
+记录海洋浮标的代码、平台类型、观测要素及其位置。
+  Identifier: 字符串类型，标识代码。
+  BuoyStationCode: 字符串类型，浮标站代码。
+  PlatformType: 字符串类型，平台类型。
+  BelongingBureau: 字符串类型，所属局名称。
+  ObservationElements: 字符串类型，观测要素。
+  Longitude: 浮点数，经度。
+  Latitude: 浮点数，纬度。
+  DataSource: 字符串类型，数据来源。
+  ObservationTime: 日期类型，观测时间。/
+
+海洋台站表（OceanStations）
+记录海洋台站的名称、代码、所属中心站及其行政隶属关系。
+  Identifier: 字符串类型，标识码。
+  StationName: 字符串类型，台站名称。
+  StationCode: 字符串类型，台站代码。
+  BelongingCenterStation: 字符串类型，所属中心站名称。
+  CenterStationCode: 字符串类型，中心站代码。
+  BelongingBureau: 字符串类型，所属局名称。
+  ObservationTime: 日期类型，观测时间。/
+
+海流表（OceanCurrents）
+记录海洋中的流速、流向、气象与海况等观测数据。
+  Identifier: 字符串类型，标识码。
+  CurrentSpeed: 浮点数，流速。
+  CurrentDirection: 字符串类型，流向。
+  SeaCondition: 字符串类型，海况。
+  WindSpeed: 浮点数，风速。
+  WindDirection: 字符串类型，风向。
+  Longitude: 浮点数，经度。
+  Latitude: 浮点数，纬度。
+  StationNumber: 字符串类型，站号。
+  ObservationTime: 日期类型，观测时间。/
+
+海洋雷达表（OceanRadar）
+记录海洋雷达的站点信息、测扫区域、所属单位等内容。
+  Identifier: 字符串类型，标识码。
+  StationName: 字符串类型，雷达站名称。
+  StationCode: 字符串类型，雷达站代码。
+  BelongingCentralStation: 字符串类型，中心站名称。
+  CentralStationCode: 字符串类型，中心站代码。
+  BelongingBureau: 字符串类型，所属局名称。
+  ScanningArea: 字符串类型，测扫区域。
+  DataSource: 字符串类型，数据来源。
+  ObservationTime: 日期类型，观测时间。/
+
+海洋温差能表（OceanThermalEnergy）
+记录海域的温差能蕴藏量的最大值和最小值及其来源。
+  Identifier: 字符串类型，标识码。
+  MaxThermalEnergyReserve: 浮点数，最大蕴藏量。
+  MinThermalEnergyReserve: 浮点数，最小蕴藏量。
+  ObservationTime: 日期类型，观测时间。
+  BelongingSeaArea: 字符串类型，所属海区。
+  DataSource: 字符串类型，数据来源。/
+
+海浪信息表（OceanWaves）
+记录海浪高度、方向、周期等关键波浪参数。
+  Identifier: 字符串类型，标识码。
+  SignificantWaveHeight: 浮点数，有效波高。
+  MaximumWaveHeight: 浮点数，最大波高。
+  WaveDirection: 字符串类型，波向。
+  WaveType: 字符串类型，波型。
+  WaveLevel: 字符串类型，波级。
+  SignificantWavePeriod: 浮点数，有效波周期。
+  ObservationTime: 日期类型，观测时间。
+  Longitude: 浮点数，经度。
+  Latitude: 浮点数，纬度。/
+
+岸线利用数据表（CoastlineUtilizationData）
+记录岸线利用的具体项目、类型以及所属的行政区划等信息。
+  Identifier: 字符串类型，标识码，唯一标识记录。
+  CoastlineNumber: 字符串类型，岸线序号。
+  AdministrativeDivision: 字符串类型，所在行政区划名称。
+  CoastlinePrimaryCategory: 字符串类型，岸线一级分类（如自然岸线、人工岸线等）。
+  OccupyingCoastlineProjectName: 字符串类型，占用岸线的项目名称。
+  ObservationTime: 日期类型，记录观测或统计的时间。/
+
+可燃冰资源表（CombustibleIce）
+记录可燃冰的资源储量、分布、开采状态及相关信息。
+  Identifier: 字符串类型，标识码。
+  ResourceReserves: 浮点数，资源储量。
+  DistributionArea: 浮点数，分布面积。
+  ObservationTime: 日期类型，观测时间。
+  BelongingSeaArea: 字符串类型，所属海区。
+  MiningStatus: 字符串类型，开采状态。
+  DataSource: 字符串类型，数据来源。/
+
+珊瑚礁表（CoralReefs）
+记录各地珊瑚礁的分布面积、图斑编号和行政归属信息。
+  Identifier: 字符串类型，标识码。
+  PlotNumber: 字符串类型，图斑编号。
+  Area: 浮点数，面积。
+  Province: 字符串类型，省份。
+  Remarks: 字符串类型，备注信息。
+  DataSource: 字符串类型，数据来源。
+  City: 字符串类型，城市。
+  County: 字符串类型，县。
+  ObservationTime: 日期类型，观测时间。/
+
+河口信息表（Estuaries）
+用于记录不同类型河口的名称、分类及其地理位置。
+  Identifier: 字符串类型，标识码。
+  EstuaryName: 字符串类型，河口名称。
+  EstuaryType: 字符串类型，河口类型。
+  Province: 字符串类型，省份。
+  DataSource: 字符串类型，数据来源。
+  City: 字符串类型，城市。
+  County: 字符串类型，县。
+  ObservationTime: 日期类型，观测时间。/
+
+涉外海洋科学调查表（ForeignRelatedMarineScientificSurveys）
+记录涉外海洋科学调查任务的详细信息，包括时间和内容。
+  Identifier: 字符串类型，标识码。
+  SurveyTask: 字符串类型，调查任务名称。
+  SurveyOrganization: 字符串类型，负责单位。
+  TaskResponsiblePerson: 字符串类型，负责人。
+  SurveyStartDate: 日期类型，调查开始日期。
+  SurveyEndDate: 日期类型，调查结束日期。
+  SurveyContent: 字符串类型，调查内容。/
+
+全球港口潮汐预报站表（GlobalPortTideForecastStations）
+存储全球港口潮汐站点的地理信息与数据来源。
+  Identifier: 字符串类型，站点标识码。
+  StandardName: 字符串类型，标准站名。
+  BelongingSeaArea: 字符串类型，所属海域。
+  Province: 字符串类型，省份。
+  City: 字符串类型，城市。
+  County: 字符串类型，县区。
+  Longitude: 浮点数，经度。
+  Latitude: 浮点数，纬度。
+  DataSource: 字符串类型，数据来源。
+  ObservationTime: 日期类型，观测时间。/
+
+海湾信息表（Gulf）
+记录各地海湾的名称、类型和地理位置等信息。
+  Identifier: 字符串类型，标识码。
+  GulfName: 字符串类型，海湾名称。
+  GulfType: 字符串类型，海湾类型。
+  Province: 字符串类型，省份。
+  City: 字符串类型，城市。
+  County: 字符串类型，县区。
+  ObservationTime: 日期类型，观测时间。/
+
+固有光学属性表（InherentOpticalProperties）
+记录海水的光学特性参数，用于研究光传播特性。
+  Identifier: 字符串类型，标识码。
+  BeamAttenuationCoefficient: 浮点数，光束衰减系数。
+  Wavelength: 浮点数，波长。
+  Longitude: 浮点数，经度。
+  Latitude: 浮点数，纬度。
+  ObservationTime: 日期类型，观测时间。
+  WaterDepth: 浮点数，水深。/
+
+国际公布海底地名表（InternationallyPublishedSubmarinePlaceNames）
+包含各类已在国际上发布的海底地名信息及其提案背景。
+  Identifier: 字符串类型，标识码。
+  Name: 字符串类型，名称。
+  Type: 字符串类型，类型。
+  ConferenceName: 字符串类型，提出会议名称。
+  Proposer: 字符串类型，提案人。
+  ProposalTime: 日期类型，提案时间。
+  Discoverer: 字符串类型，发现人。
+  DiscoveryTime: 日期类型，发现时间。
+  DetailedInformation: 字符串类型，详细描述信息。
+  StatusInformation: 字符串类型，当前状态信息。/
+
+潮间带信息表（IntertidalZone）
+存储潮间带的类型、面积及其行政位置。
+  Identifier: 字符串类型，标识码。
+  IntertidalZoneType: 字符串类型，潮间带类型。
+  IntertidalZoneArea: 浮点数，潮间带面积。
+  Province: 字符串类型，省份。
+  City: 字符串类型，城市。
+  County: 字符串类型，县区。
+  ObservationTime: 日期类型，观测时间。/
+
+行政区域表（AdministrativeRegions）
+该表用于存储沿海相关的行政区域基本信息。
+  Identifier: 字符串类型，区域的唯一标识符（主键）。
+  Name: 字符串类型，行政区域的名称。
+  Category: 字符串类型，行政区域的类别，如省、市、县等。
+  BelongingRegion: 字符串类型，所归属的上级地区。
+  Scale: 字符串类型，数据的比例尺（如1:10000等）。
+  CoastalClassification: 字符串类型，沿海分类，如一类、二类沿海区域。
+  DataSource: 字符串类型，数据的来源单位或平台。
+  ObservationTime: 日期类型，数据的观测或更新时间。/
+
+潮间带监测数据表（Coastalintertidalzonemonitoringdata）
+记录沿海潮间带的基本信息和监测时间。
+  Identifier: 字符串类型，唯一标识潮间带记录的代码。
+  IntertidalZoneName: 字符串类型，潮间带的名称。
+  IntertidalZoneType: 字符串类型，潮间带的类型（如沙质、泥质等）。
+  Province: 字符串类型，所在省份。
+  City: 字符串类型，所在城市。
+  County: 字符串类型，所在县区。
+  ObservationTime: 日期类型，进行监测的具体时间。/
+
+表观光学量表（ApparentOpticalQuantity）
+存储关于海水光照条件的数据，主要用于光学遥感与海洋物理研究。
+  Identifier: 字符串类型，唯一标识记录的编号。
+  SurfaceIrradiance: 浮点数，海面接收到的辐照度（光照强度）。
+  UnderwaterUpwardIrradiance: 浮点数，水下向上传播的辐照度。
+  UnderwaterDownwardIrradiance: 浮点数，水下向下传播的辐照度。
+  ObservationTime: 日期类型，观测时间。
+  Longitude: 浮点数，观测点的经度。
+  Latitude: 浮点数，观测点的纬度。/
+
+滨海湿地监测数据表（CoastalWetlandMonitoringData）
+记录滨海湿地的名称、类型及其所在的行政区域与监测时间。
+  Identifier: 字符串类型，记录的唯一标识。
+  WetlandName: 字符串类型，湿地的名称。
+  WetlandType: 字符串类型，湿地的类型，如河口湿地、沼泽湿地等。
+  Province: 字符串类型，所在省份。
+  City: 字符串类型，所在城市。
+  County: 字符串类型，所在县区。
+  ObservationTime: 日期类型，监测时间。/
+
+底栖生物表（BenthicOrganisms）
+该表用于记录某海区底栖生物的类型和密度数据。
+  Identifier: 字符串类型，唯一标识。
+  BenthicOrganismType: 字符串类型，底栖生物的类型（如贝类、藻类等）。
+  BenthicOrganismDensity: 浮点数，单位面积内的生物密度。
+  ObservationTime: 日期类型，观测时间。
+  BelongingSeaArea: 字符串类型，所属海区。
+  DataSource: 字符串类型，数据来源。/
+
+滨海砂矿资源表（CoastalSandMineral）
+记录沿海地区砂矿资源的储量、分布及采矿状态。
+  Identifier: 字符串类型，记录标识码。
+  ResourceReserves: 浮点数，资源储量，单位视具体情况定。
+  DistributionArea: 浮点数，资源分布的面积。
+  ObservationTime: 日期类型，观测时间。
+  BelongingSeaArea: 字符串类型，所属海区。
+  MiningStatus: 字符串类型，当前采矿状态（如在采、已停采等）。
+  DataSource: 字符串类型，数据来源单位。/
+
+海岸线表（Coastline）
+记录沿海地区岸线的基本情况，如位置、类型、长度等。
+  Identifier: 字符串类型，记录编号。
+  CoastlineNumber: 字符串类型，岸线的编号。
+  AdministrativeDivisionCode: 字符串类型，行政区划代码。
+  Province: 字符串类型，所属省份。
+  CoastlineLocation: 字符串类型，岸线的地理位置描述。
+  CoastlineType: 字符串类型，岸线的类型，如人工、自然等。
+  CoastlineLength: 浮点数，岸线长度（单位米或公里）。
+  UtilizationStatus: 字符串类型，岸线的利用现状（如开发、保护等）。
+  ObservationTime: 日期类型，观测时间。
+  City: 字符串类型，所在城市。
+  County: 字符串类型，所在县区。/
+
+边界信息表（Boundaries）
+存储不同类别的区域边界数据及其来源时间。
+  Identifier: 字符串类型，边界记录唯一标识。
+  Category: 字符串类型，边界的类别（如市界、县界等）。
+  Scale: 字符串类型，边界数据的比例尺。
+  AcquisitionTime: 日期类型，边界信息的采集时间。
+  PublicationDate: 日期类型，边界信息的发布时间。
+  DataSource: 字符串类型，数据来源。/
+
+公海海底地名表（ChineseHighSeasSeabedPlaceNames）
+记录中国命名的公海海底地理名称。
+  Identifier: 字符串类型，唯一标识。
+  ChineseName: 字符串类型，中文地名。
+  Pinyin: 字符串类型，中文地名的拼音。
+  EnglishName: 字符串类型，地名对应的英文名称。
+  BelongingSeaArea: 字符串类型，所属海域。
+  NamingReason: 字符串类型，命名的理由或来源背景。
+  ObservationTime: 日期类型，命名相关的观测或确认时间。
+  Longitude: 浮点数，经度。
+  Latitude: 浮点数，纬度。
+  NamingSystem: 字符串类型，所属命名体系或标准。/
+
+市县界线表（CityCountyDemarcationLines）
+该表记录城市或县级行政单位之间的界线及其状态信息。
+  Identifier: 字符串类型，记录编号。
+  BoundaryName: 字符串类型，界线的名称。
+  BoundaryStatus: 字符串类型，界线的状态（如确定、待定等）。
+  ObservationTime: 日期类型，数据记录时间。
+  BelongingSeaArea: 字符串类型，界线所属的海域。
+  DataSource: 字符串类型，数据的来源。
+  Province: 字符串类型，所属的省份。/
+
