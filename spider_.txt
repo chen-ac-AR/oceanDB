@@ -1,0 +1,771 @@
+/// Database：battle_death
+Table: battle
+This table stores information about battles.
+id: int, uniquely identifies each battle.  
+name: text, the name of the battle.  
+date: text, the date the battle occurred.  
+bulgarian_commander: text, the name of the Bulgarian commander.  
+latin_commander: text, the name of the Latin commander.  
+result: text, the outcome of the battle.
+！
+/// Database：battle_death
+Table: ship
+This table stores information about ships lost in battle.
+lost_in_battle: int, foreign key referencing the battle in which the ship was lost.  
+id: int, uniquely identifies each ship.  
+name: text, the name of the ship.  
+tonnage: text, the tonnage of the ship.  
+ship_type: text, the type of ship.  
+location: text, the location of the ship.  
+disposition_of_ship: text, the disposition of the ship.
+！
+/// Database：battle_death
+Table: death
+This table records information about casualties resulting from naval engagements.
+caused_by_ship_id: int, foreign key referencing the ship responsible for the deaths.  
+id: int, uniquely identifies each record.  
+note: text, additional notes about the death.  
+killed: int, number of deaths.  
+injured: int, number of injuries.
+！
+/// Database：car_1
+Table: continents
+This table stores a list of the continents.
+ContId: INTEGER, uniquely identifies each continent.  
+Continent: TEXT, the name of the continent.
+！
+/// Database：car_1
+Table: countries
+This table stores information about countries and their associated continents.
+CountryId: INTEGER, uniquely identifies each country.  
+CountryName: TEXT, name of the country.  
+Continent: INTEGER, foreign key referencing the continent to which the country belongs.
+！
+/// Database：car_1
+Table: car_makers
+This table stores information about car manufacturers.
+Id: Integer, uniquely identifies each car maker.  
+Maker: Text, short name of the car maker.  
+FullName: Text, full name of the car maker.  
+Country: Text, country of origin of the car maker.
+！
+/// Database：car_1
+Table: model_list
+This table lists car models and their makers.
+ModelId: INTEGER, uniquely identifies each car model.  
+Maker: INTEGER, identifies the maker of the car model.  
+Model: TEXT, name of the car model.
+！
+/// Database：car_1
+Table: car_names
+This table stores the names of car models and their manufacturers.
+MakeId: INTEGER, uniquely identifies each record.  
+Model: TEXT, the model name of the car.  
+Make: TEXT, the manufacturer of the car.
+！
+/// Database：car_1
+Table: cars_data
+This table stores data related to car specifications and performance.
+Id: INTEGER, uniquely identifies each record.  
+MPG: TEXT, miles per gallon.  
+Cylinders: INTEGER, number of cylinders in the engine.  
+Edispl: REAL, engine displacement.  
+Horsepower: TEXT, engine horsepower.  
+Weight: INTEGER, weight of the car.  
+Accelerate: REAL, acceleration of the car.  
+Year: INTEGER, year the car was manufactured.
+！
+/// Database：concert_singer
+Table: stadium
+This table stores information about stadiums used for concerts.
+Stadium_ID: int, uniquely identifies each stadium.  
+Location: text, the geographical location of the stadium.  
+Name: text, the name of the stadium.  
+Capacity: int, the maximum seating capacity of the stadium.  
+Highest: int, the highest recorded attendance at a concert in the stadium.  
+Lowest: int, the lowest recorded attendance at a concert in the stadium.
+！
+/// Database：concert_singer
+Table: singer
+This table stores information about singers and their songs.
+Singer_ID: int, uniquely identifies each singer.  
+Name: text, the name of the singer.  
+Country: text, the country the singer is from.  
+Song_Name: text, the name of a song performed by the singer.  
+Song_release_year: text, the year the song was released.  
+Age: int, the age of the singer.  
+Is_male: bool, indicates whether the singer is male.
+！
+/// Database：concert_singer
+Table: concert
+This table stores information about concerts.
+concert_ID: int, uniquely identifies each concert.  
+concert_Name: text, name of the concert.  
+Theme: text, theme of the concert.  
+Stadium_ID: text, stadium where the concert was held.  
+Year: text, year the concert took place.
+！
+/// Database：concert_singer
+Table: singer_in_concert
+This table tracks which singers participate in which concerts.
+concert_ID: int, foreign key referencing the concert.  
+Singer_ID: text, foreign key referencing the singer.
+！
+/// Database：course_teach
+Table: course
+This table stores information about courses.
+Course_ID: int, uniquely identifies each course.  
+Staring_Date: text, the date the course starts.  
+Course: text, the name of the course.
+！
+/// Database：course_teach
+Table: teacher
+This table stores information about teachers.
+Teacher_ID: int, uniquely identifies each teacher.  
+Name: text, the name of the teacher.  
+Age: text, the age of the teacher.  
+Hometown: text, the hometown of the teacher.
+！
+/// Database：course_teach
+Table: course_arrange
+This table records the assignment of teachers to courses for specific grades.
+Course_ID: int, foreign key referencing the course.  
+Teacher_ID: int, foreign key referencing the teacher.  
+Grade: int, the grade level for the course arrangement.
+！
+/// Database：cre_Doc_Template_Mgt
+Table: Ref_Template_Types
+This table defines the types of document templates available.
+Template_Type_Code: CHAR(15), uniquely identifies the template type.  
+Template_Type_Description: VARCHAR(255), describes the template type.
+！
+/// Database：cre_Doc_Template_Mgt
+Table: Templates
+This table stores information about document templates, including versioning and effective dates.
+Template_ID: INTEGER, uniquely identifies each template.  
+Version_Number: INTEGER, indicates the version of the template.  
+Template_Type_Code: CHAR(15), specifies the type of the template.  
+Date_Effective_From: DATETIME, indicates the date from which the template is effective.  
+Date_Effective_To: DATETIME, indicates the date until which the template is effective.  
+Template_Details: VARCHAR(255), contains detailed information about the template.
+！
+/// Database：cre_Doc_Template_Mgt
+Table: Documents
+This table stores information about documents associated with templates.
+Document_ID: INTEGER, uniquely identifies each document.  
+Template_ID: INTEGER, identifies the template associated with the document.  
+Document_Name: VARCHAR(255), the name of the document.  
+Document_Description: VARCHAR(255), a description of the document.  
+Other_Details: VARCHAR(255), additional details related to the document.
+！
+/// Database：cre_Doc_Template_Mgt
+Table: Paragraphs
+This table stores individual paragraphs within document templates.
+Paragraph_ID: INTEGER, uniquely identifies each paragraph.  
+Document_ID: INTEGER, identifies the document to which the paragraph belongs.  
+Paragraph_Text: VARCHAR(255), the text content of the paragraph.  
+Other_Details: VARCHAR(255), any additional details related to the paragraph.
+！
+/// Database：dog_kennels
+Table: Breeds
+This table stores information about different dog breeds.
+breed_code: VARCHAR(10), uniquely identifies each breed.  
+breed_name: VARCHAR(80), the name of the dog breed.
+！
+/// Database：dog_kennels
+Table: Charges
+This table stores information about charges associated with dog kennel services.
+charge_id: INTEGER, uniquely identifies each charge record.  
+charge_type: VARCHAR(10), specifies the type of charge.  
+charge_amount: DECIMAL(19,4), indicates the amount of the charge.
+！
+/// Database：dog_kennels
+Table: Sizes
+This table stores different sizes available for dog kennels.
+size_code: VARCHAR(10), uniquely identifies each size code.  
+size_description: VARCHAR(80), describes the size.
+！
+/// Database：dog_kennels
+Table: Treatment_Types
+This table stores the different types of treatments available for dogs.
+treatment_type_code: VARCHAR(10), uniquely identifies a treatment type.  
+treatment_type_description: VARCHAR(80), describes the treatment type.
+！
+/// Database：dog_kennels
+Table: Owners
+This table stores information about dog owners.
+owner_id: INTEGER, uniquely identifies each owner.  
+first_name: VARCHAR(50), owner's first name.  
+last_name: VARCHAR(50), owner's last name.  
+street: VARCHAR(50), owner's street address.  
+city: VARCHAR(50), owner's city.  
+state: VARCHAR(20), owner's state.  
+zip_code: VARCHAR(20), owner's zip code.  
+email_address: VARCHAR(50), owner's email address.  
+home_phone: VARCHAR(20), owner's home phone number.  
+cell_number: VARCHAR(20), owner's cell phone number.
+！
+/// Database：dog_kennels
+Table: Dogs
+This table stores information about individual dogs housed in the dog kennels.
+dog_id: INTEGER, uniquely identifies each dog.  
+owner_id: INTEGER, foreign key referencing the owner of the dog.  
+abandoned_yn: VARCHAR(1), indicates whether the dog has been abandoned.  
+breed_code: VARCHAR(10), foreign key referencing the breed of the dog.  
+size_code: VARCHAR(10), foreign key referencing the size of the dog.  
+name: VARCHAR(50), name of the dog.  
+age: VARCHAR(20), age of the dog.  
+date_of_birth: DATETIME, the dog's date of birth.  
+gender: VARCHAR(1), the dog's gender.  
+weight: VARCHAR(20), weight of the dog.  
+date_arrived: DATETIME, the date the dog arrived at the kennels.  
+date_adopted: DATETIME, the date the dog was adopted.  
+date_departed: DATETIME, the date the dog departed the kennels.
+！
+/// Database：dog_kennels
+Table: Professionals
+This table stores information about professionals working with dog kennels.
+professional_id: INTEGER, uniquely identifies each professional.  
+role_code: VARCHAR(10), code representing the professional's role.  
+first_name: VARCHAR(50), professional's first name.  
+street: VARCHAR(50), street address of the professional.  
+city: VARCHAR(50), city of the professional's address.  
+state: VARCHAR(20), state of the professional's address.  
+zip_code: VARCHAR(20), zip code of the professional's address.  
+last_name: VARCHAR(50), professional's last name.  
+email_address: VARCHAR(50), professional's email address.  
+home_phone: VARCHAR(20), professional's home phone number.  
+cell_number: VARCHAR(20), professional's cell phone number.
+！
+/// Database：dog_kennels
+Table: Treatments
+This table stores information about treatments administered to dogs.
+treatment_id: INTEGER, uniquely identifies each treatment record.  
+dog_id: INTEGER, references the dog receiving the treatment.  
+professional_id: INTEGER, references the professional administering the treatment.  
+treatment_type_code: VARCHAR(10), references the type of treatment provided.  
+date_of_treatment: DATETIME, records the date the treatment was administered.  
+cost_of_treatment: DECIMAL(19,4), records the cost associated with the treatment.
+！
+/// Database：employee_hire_evaluation
+Table: employee
+This table stores information about employees.
+Employee_ID: int, uniquely identifies each employee.  
+Name: text, the employee's name.  
+Age: int, the employee's age.  
+City: text, the employee's city of residence.
+！
+/// Database：employee_hire_evaluation
+Table: shop
+This table stores information about retail shop locations.
+Shop_ID: int, uniquely identifies each shop.  
+Name: text, the name of the shop.  
+Location: text, the physical address of the shop.  
+District: text, the district in which the shop is located.  
+Number_products: int, the number of products stocked in the shop.  
+Manager_name: text, the name of the shop manager.
+！
+/// Database：employee_hire_evaluation
+Table: hiring
+This table tracks hiring information for employees at different shops.
+Shop_ID: int, identifies the shop where the employee was hired.  
+Employee_ID: int, uniquely identifies the employee.  
+Start_from: text, indicates the start date of employment.  
+Is_full_time: bool, specifies whether the employee is full-time.
+！
+/// Database：employee_hire_evaluation
+Table: evaluation
+This table stores employee performance evaluations and associated bonus amounts.
+Employee_ID: text, uniquely identifies the employee being evaluated.  
+Year_awarded: text, indicates the year the evaluation and bonus were awarded.  
+Bonus: real, represents the monetary bonus awarded to the employee.
+！
+/// Database：flight_2
+Table: airlines
+This table stores information about airlines.
+uid: Integer, uniquely identifies each airline.  
+Airline: Text, full name of the airline.  
+Abbreviation: Text, abbreviation for the airline.  
+Country: Text, country of the airline's origin.
+！
+/// Database：flight_2
+Table: airports
+This table stores information about airports.
+City: TEXT, city where the airport is located.  
+AirportCode: TEXT, uniquely identifies the airport.  
+AirportName: TEXT, name of the airport.  
+Country: TEXT, country where the airport is located.  
+CountryAbbrev: TEXT, abbreviation of the country.
+！
+/// Database：flight_2
+Table: flights
+This table stores information about individual flights between airports.
+Airline: INTEGER, the airline operating the flight.  
+FlightNo: INTEGER, the flight number.  
+SourceAirport: TEXT, the airport of origin for the flight.  
+DestAirport: TEXT, the destination airport for the flight.
+！
+/// Database：museum_visit
+Table: museum
+This table stores information about museums.
+Museum_ID: int, uniquely identifies each museum.  
+Name: text, the name of the museum.  
+Num_of_Staff: int, the number of staff members at the museum.  
+Open_Year: text, the year the museum opened.
+！
+/// Database：museum_visit
+Table: visitor
+This table stores information about museum visitors.
+ID: int, uniquely identifies each visitor.  
+Name: text, the visitor's name.  
+Level_of_membership: int, the visitor's membership level.  
+Age: int, the visitor's age.
+！
+/// Database：museum_visit
+Table: visit
+This table stores information about visitor visits to museums.
+Museum_ID: int, foreign key referencing the museum visited.  
+visitor_ID: text, foreign key referencing the visitor.  
+Num_of_Ticket: int, the number of tickets purchased for the visit.  
+Total_spent: real, the total amount spent during the visit.
+！
+/// Database：network_1
+Table: Highschooler
+This table stores information about high school students.
+ID: int, uniquely identifies each student.  
+name: text, the name of the student.  
+grade: int, the student's grade level.
+！
+/// Database：network_1
+Table: Friend
+This table stores friendship relationships between high school students.
+student_id: int, identifies the student in the friendship.  
+friend_id: int, identifies the friend of the student in the friendship.
+！
+/// Database：network_1
+Table: Likes
+This table records which high schooler liked another high schooler.
+student_id: int, the id of the student who liked another high schooler.  
+liked_id: int, the id of the high schooler that was liked.
+！
+/// Database：orchestra
+Table: conductor
+This table stores information about conductors.
+Conductor_ID: int, uniquely identifies each conductor.  
+Name: text, the name of the conductor.  
+Age: int, the age of the conductor.  
+Nationality: text, the nationality of the conductor.  
+Year_of_Work: int, the year the conductor started working.
+！
+/// Database：orchestra
+Table: orchestra
+This table stores information about musical orchestras.
+Orchestra_ID: int, uniquely identifies each orchestra.  
+Orchestra: text, name of the orchestra.  
+Conductor_ID: int, identifier of the orchestra's conductor.  
+Record_Company: text, the record company associated with the orchestra.  
+Year_of_Founded: real, the year the orchestra was founded.  
+Major_Record_Format: text, the primary format in which the orchestra's music is recorded.
+！
+/// Database：orchestra
+Table: performance
+This table stores data about individual performances by an orchestra.
+Performance_ID: int, uniquely identifies each performance.  
+Orchestra_ID: int, foreign key referencing the orchestra that performed.  
+Type: text, the type of performance.  
+Date: text, the date the performance took place.  
+Official_ratings_(millions): real, the official ratings of the performance in millions.  
+Weekly_rank: text, the weekly ranking of the performance.  
+Share: text, the share of the performance.
+！
+/// Database：orchestra
+Table: show
+This table stores information about individual show instances within a performance.
+Show_ID: int, uniquely identifies each show.  
+Performance_ID: int, foreign key referencing the performance this show belongs to.  
+If_first_show: bool, indicates if this is the first show of the performance.  
+Result: text, stores the result or notes about the show.  
+Attendance: real, records the attendance for the show.
+！
+/// Database：pets_1
+Table: Student
+This table stores information about students.
+StuID: INTEGER, uniquely identifies each student.  
+LName: VARCHAR(12), student's last name.  
+Fname: VARCHAR(12), student's first name.  
+Age: INTEGER, student's age.  
+Sex: VARCHAR(1), student's gender.  
+Major: INTEGER, the student's major.  
+Advisor: INTEGER, the student's academic advisor.  
+city_code: VARCHAR(3), city code of the student.
+！
+/// Database：pets_1
+Table: Has_Pet
+This table tracks which students own which pets.
+StuID: INTEGER, student identifier.  
+PetID: INTEGER, pet identifier.
+！
+/// Database：pets_1
+Table: Pets
+This table stores information about individual pets.
+PetID: INTEGER, uniquely identifies each pet.  
+PetType: VARCHAR(20), type of the pet.  
+pet_age: INTEGER, age of the pet.  
+weight: REAL, weight of the pet.
+！
+/// Database：poker_player
+Table: poker_player
+This table stores poker player information linked to people.
+Poker_Player_ID: int, uniquely identifies each poker player.  
+People_ID: int, foreign key referencing the people table, identifies the person associated with the poker player.  
+Final_Table_Made: real, indicates whether the player has made a final table.  
+Best_Finish: real, represents the player's best finish in a poker tournament.  
+Money_Rank: real, denotes the player's ranking based on earnings.  
+Earnings: real, the total amount of money earned by the player.
+！
+/// Database：poker_player
+Table: people
+This table stores information about poker players.
+People_ID: int, uniquely identifies each person.  
+Nationality: text, the person's nationality.  
+Name: text, the person's name.  
+Birth_Date: text, the person's birth date.  
+Height: real, the person's height.
+！
+/// Database：real_estate_properties
+Table: Ref_Feature_Types
+This table lists the different types of features that can be associated with real estate properties.
+feature_type_code: VARCHAR(20), uniquely identifies each feature type.  
+feature_type_name: VARCHAR(80), describes the feature type.
+！
+/// Database：real_estate_properties
+Table: Ref_Property_Types
+This table defines the different types of properties that can be listed.
+property_type_code: VARCHAR(20), uniquely identifies each property type.  
+property_type_description: VARCHAR(80), describes the property type.
+！
+/// Database：real_estate_properties
+Table: Other_Available_Features
+This table stores information about additional features available in real estate properties.
+feature_id: INTEGER, uniquely identifies each feature.  
+feature_type_code: VARCHAR(20), code identifying the type of feature, referencing Ref_Feature_Types.  
+feature_name: VARCHAR(80), name of the feature.  
+feature_description: VARCHAR(80), description of the feature.
+！
+/// Database：real_estate_properties
+Table: Properties
+This table stores information about real estate properties.
+property_id: INTEGER, uniquely identifies each property.  
+property_type_code: VARCHAR(20), code identifying the type of property.  
+date_on_market: DATETIME, date the property was listed for sale.  
+date_sold: DATETIME, date the property was sold.  
+property_name: VARCHAR(80), name of the property.  
+property_address: VARCHAR(255), full address of the property.  
+room_count: INTEGER, number of rooms in the property.  
+vendor_requested_price: DECIMAL(19,4), the price requested by the vendor.  
+buyer_offered_price: DECIMAL(19,4), price offered by the buyer.  
+agreed_selling_price: DECIMAL(19,4), the agreed price at which the property was sold.  
+apt_feature_1: VARCHAR(255), first apartment feature.  
+apt_feature_2: VARCHAR(255), second apartment feature.  
+apt_feature_3: VARCHAR(255), third apartment feature.  
+fld_feature_1: VARCHAR(255), first field/land feature.  
+fld_feature_2: VARCHAR(255), second field/land feature.  
+fld_feature_3: VARCHAR(255), third field/land feature.  
+hse_feature_1: VARCHAR(255), first house feature.  
+hse_feature_2: VARCHAR(255), second house feature.  
+hse_feature_3: VARCHAR(255), third house feature.  
+oth_feature_1: VARCHAR(255), first other feature.  
+oth_feature_2: VARCHAR(255), second other feature.  
+oth_feature_3: VARCHAR(255), third other feature.  
+shp_feature_1: VARCHAR(255), first shop feature.  
+shp_feature_2: VARCHAR(255), second shop feature.  
+shp_feature_3: VARCHAR(255), third shop feature.  
+other_property_details: VARCHAR(255), any other property details.
+！
+/// Database：real_estate_properties
+Table: Other_Property_Features
+This table stores additional features associated with properties.
+property_id: INTEGER, foreign key referencing Properties.  
+feature_id: INTEGER, foreign key referencing Other_Available_Features.  
+property_feature_description: VARCHAR(80), description of the property feature.
+！
+/// Database：singer
+Table: singer
+This table stores information about singers.
+Singer_ID: int, uniquely identifies each singer.  
+Name: text, the name of the singer.  
+Birth_Year: real, the year the singer was born.  
+Net_Worth_Millions: real, the singer's net worth in millions of dollars.  
+Citizenship: text, the singer's citizenship.
+！
+/// Database：singer
+Table: song
+This table stores information about songs, including their title, sales, and highest position on charts.
+Song_ID: int, uniquely identifies each song.  
+Title: text, the title of the song.  
+Singer_ID: int, foreign key referencing the singer of the song.  
+Sales: real, the number of sales for the song.  
+Highest_Position: real, the highest position the song reached on charts.
+！
+/// Database：student_transcripts_tracking
+Table: Addresses
+This table stores address information for students.
+address_id: INTEGER, uniquely identifies each address record.  
+line_1: VARCHAR(255), first line of the address.  
+line_2: VARCHAR(255), second line of the address.  
+line_3: VARCHAR(255), third line of the address.  
+city: VARCHAR(255), the city of the address.  
+zip_postcode: VARCHAR(20), the zip or postcode of the address.  
+state_province_county: VARCHAR(255), the state, province, or county of the address.  
+country: VARCHAR(255), the country of the address.  
+other_address_details: VARCHAR(255), any other relevant details about the address.
+！
+/// Database：student_transcripts_tracking
+Table: Courses
+This table stores information about courses offered.
+course_id: INTEGER, uniquely identifies each course.  
+course_name: VARCHAR(255), name of the course.  
+course_description: VARCHAR(255), a description of the course content.  
+other_details: VARCHAR(255), additional details about the course.
+！
+/// Database：student_transcripts_tracking
+Table: Departments
+This table stores information about academic departments within the institution.
+department_id: INTEGER, uniquely identifies each department.  
+department_name: VARCHAR(255), the name of the department.  
+department_description: VARCHAR(255), a description of the department's focus.  
+other_details: VARCHAR(255), additional details about the department.
+！
+/// Database：student_transcripts_tracking
+Table: Degree_Programs
+This table stores information about degree programs offered by a university or institution.
+degree_program_id: INTEGER, uniquely identifies each degree program.  
+department_id: INTEGER, foreign key referencing the department offering the degree program.  
+degree_summary_name: VARCHAR(255), a short name for the degree program.  
+degree_summary_description: VARCHAR(255), a description of the degree program.  
+other_details: VARCHAR(255), any other relevant information about the degree program.
+！
+/// Database：student_transcripts_tracking
+Table: Sections
+This table stores information about individual sections of courses.
+section_id: INTEGER, uniquely identifies each section.  
+course_id: INTEGER, foreign key referencing the Courses table.  
+section_name: VARCHAR(255), the name of the section.  
+section_description: VARCHAR(255), a description of the section.  
+other_details: VARCHAR(255), any other relevant details about the section.
+！
+/// Database：student_transcripts_tracking
+Table: Semesters
+This table stores information about academic semesters.
+semester_id: INTEGER, uniquely identifies each semester.  
+semester_name: VARCHAR(255), the name of the semester.  
+semester_description: VARCHAR(255), a description of the semester.  
+other_details: VARCHAR(255), any other relevant details about the semester.
+！
+/// Database：student_transcripts_tracking
+Table: Students
+This table stores information about students, including their contact details and address information.
+student_id: INTEGER, uniquely identifies each student.  
+current_address_id: INTEGER, foreign key referencing the student's current address.  
+permanent_address_id: INTEGER, foreign key referencing the student's permanent address.  
+first_name: VARCHAR(80), the student's first name.  
+middle_name: VARCHAR(40), the student's middle name.  
+last_name: VARCHAR(40), the student's last name.  
+cell_mobile_number: VARCHAR(40), the student's mobile phone number.  
+email_address: VARCHAR(40), the student's email address.  
+ssn: VARCHAR(40), the student's social security number.  
+date_first_registered: DATETIME, the date the student was first registered.  
+date_left: DATETIME, the date the student left the institution.  
+other_student_details: VARCHAR(255), stores any other relevant student information.
+！
+/// Database：student_transcripts_tracking
+Table: Student_Enrolment
+This table tracks student enrollments in degree programs for specific semesters.
+student_enrolment_id: INTEGER, uniquely identifies each enrollment record.  
+degree_program_id: INTEGER, identifies the degree program the student is enrolled in.  
+semester_id: INTEGER, identifies the semester of the enrollment.  
+student_id: INTEGER, identifies the student enrolled.  
+other_details: VARCHAR(255), contains any additional details about the enrollment.
+！
+/// Database：student_transcripts_tracking
+Table: Student_Enrolment_Courses
+This table tracks the enrolment of students in specific courses.
+student_course_id: INTEGER, uniquely identifies each record.  
+course_id: INTEGER, foreign key referencing Courses.course_id.  
+student_enrolment_id: INTEGER, foreign key referencing Student_Enrolment.student_enrolment_id.
+！
+/// Database：student_transcripts_tracking
+Table: Transcripts
+This table stores records of transcript generation and tracking.
+transcript_id: INTEGER, uniquely identifies each transcript record.  
+transcript_date: DATETIME, the date when the transcript was generated.  
+other_details: VARCHAR(255), additional details related to the transcript.
+！
+/// Database：student_transcripts_tracking
+Table: Transcript_Contents
+This table links student course enrollments to individual transcript records.
+student_course_id: INTEGER, foreign key referencing Student_Enrolment_Courses.  
+transcript_id: INTEGER, foreign key referencing Transcripts.
+！
+/// Database：tvshow
+Table: TV_Channel
+This table stores information about television channels.
+id: text, uniquely identifies each record.  
+series_name: text, name of the television series.  
+Country: text, country of origin of the television series.  
+Language: text, language the television series is broadcast in.  
+Content: text, description of the content of the television series.  
+Pixel_aspect_ratio_PAR: text, pixel aspect ratio of the television series.  
+Hight_definition_TV: text, indicates if the series is in high definition.  
+Pay_per_view_PPV: text, indicates if the series is pay-per-view.  
+Package_Option: text, package option for the television series.
+！
+/// Database：tvshow
+Table: TV_series
+This table stores data about television series episodes and their ratings.
+id: real, uniquely identifies each episode.  
+Episode: text, the name or title of the episode.  
+Air_Date: text, the original air date of the episode.  
+Rating: text, the rating of the episode.  
+Share: real, the share of the episode.  
+18_49_Rating_Share: text, the 18-49 rating share of the episode.  
+Viewers_m: text, the number of viewers in millions for the episode.  
+Weekly_Rank: real, the weekly ranking of the episode.  
+Channel: text, the channel on which the episode aired.
+！
+/// Database：tvshow
+Table: Cartoon
+This table stores information about cartoons.
+id: real, uniquely identifies each cartoon.  
+Title: text, the title of the cartoon.  
+Directed_by: text, the director of the cartoon.  
+Written_by: text, the writer(s) of the cartoon.  
+Original_air_date: text, the original air date of the cartoon.  
+Production_code: real, the production code for the cartoon.  
+Channel: text, the channel the cartoon aired on.
+！
+/// Database：voter_1
+Table: AREA_CODE_STATE
+This table stores the mapping between area codes and US states.
+area_code: integer, uniquely identifies an area code.  
+state: varchar(2), represents the US state associated with the area code.
+！
+/// Database：voter_1
+Table: CONTESTANTS
+This table stores information about contestants in a competition.
+contestant_number: integer, uniquely identifies each contestant.  
+contestant_name: varchar(50) NOT NULL, the name of the contestant.
+！
+/// Database：voter_1
+Table: VOTES
+This table stores individual votes cast in an election.
+vote_id: integer, uniquely identifies each vote.  
+phone_number: integer, the phone number associated with the vote.  
+state: varchar(2), the state where the vote was cast.  
+contestant_number: integer, the contestant for whom the vote was cast.  
+created: timestamp, the date and time the vote was recorded.
+！
+/// Database：world_1
+Table: city
+This table stores information about cities around the world.
+ID: integer, uniquely identifies each city.  
+Name: char(35), name of the city.  
+CountryCode: char(3), country to which the city belongs.  
+District: char(20), district in which the city is located.  
+Population: integer, population of the city.
+！
+/// Database：world_1
+Table: country
+This table stores information about countries around the world.
+Code: char(3), uniquely identifies each country.  
+Name: char(52), the name of the country.  
+Continent: text, the continent the country belongs to.  
+Region: char(26), the region the country is located in.  
+SurfaceArea: float(10,2), the surface area of the country.  
+IndepYear: integer, the year the country gained independence.  
+Population: integer, the population of the country.  
+LifeExpectancy: float(3,1), the life expectancy in the country.  
+GNP: float(10,2), the gross national product of the country.  
+GNPOld: float(10,2), the old gross national product of the country.  
+LocalName: char(45), the local name of the country.  
+GovernmentForm: char(45), the form of government in the country.  
+HeadOfState: char(60), the head of state of the country.  
+Capital: integer, the capital of the country.  
+Code2: char(2), two-letter country code.
+！
+/// Database：world_1
+Table: countrylanguage
+This table lists the languages spoken in each country and their respective percentages.
+CountryCode: char(3), the country to which the language belongs.  
+Language: char(30), the language spoken in the country.  
+IsOfficial: text, indicates if the language is an official language of the country.  
+Percentage: float(4,1), the percentage of the population that speaks the language.
+！
+/// Database：world_1
+Table: sqlite_sequence
+This table stores sequence values for auto-incrementing columns in other tables.
+name: String, the name of the sequence.  
+seq: Int, the current sequence value.
+！
+/// Database：car_1  
+Table: users  
+This table stores user account information.  
+user_id: INT, primary key, uniquely identifies each user.  
+username: VARCHAR(50), the username of the user.  
+email: VARCHAR(100), the email address of the user.  
+created_at: DATETIME, the timestamp when the user account was created.  
+！
+/// Database: wta_1  
+Table: matches  
+This table stores detailed information about tennis matches in the WTA (Women's Tennis Association).  
+best_of: INT, the maximum number of sets played in the match (e.g., 3 for best-of-three, 5 for best-of-five).  
+draw_size: INT, the total number of players in the tournament draw.  
+loser_age: FLOAT, the age of the losing player at the time of the match.  
+loser_entry: TEXT, the entry type of the losing player (e.g., wildcard, qualifier).  
+loser_hand: TEXT, the handedness of the losing player (e.g., "R" for right, "L" for left).  
+loser_ht: INT, the height of the losing player in centimeters.  
+loser_id: INT, foreign key referencing the player_id in the players table, uniquely identifies the losing player.  
+loser_ioc: TEXT, the International Olympic Committee (IOC) country code of the losing player.  
+loser_name: TEXT, the full name of the losing player.  
+loser_rank: INT, the WTA ranking of the losing player at the time of the match.  
+loser_rank_points: INT, the ranking points of the losing player.  
+loser_seed: INT, the tournament seed of the losing player (if applicable).  
+match_num: INT, the sequential number of the match within the tournament.  
+minutes: INT, the duration of the match in minutes.  
+round: TEXT, the round of the tournament in which the match was played (e.g., "F" for final, "SF" for semifinal).  
+score: TEXT, the match score in tennis notation (e.g., "6-4 7-5").  
+surface: TEXT, the court surface type (e.g., "Hard", "Clay", "Grass").  
+tourney_date: DATE, the start date of the tournament.  
+tourney_id: TEXT, the unique identifier of the tournament.  
+tourney_level: TEXT, the level of the tournament (e.g., "Grand Slam", "Premier").  
+tourney_name: TEXT, the name of the tournament.  
+winner_age: FLOAT, the age of the winning player at the time of the match.  
+winner_entry: TEXT, the entry type of the winning player (e.g., wildcard, qualifier).  
+winner_hand: TEXT, the handedness of the winning player (e.g., "R" for right, "L" for left).  
+winner_ht: INT, the height of the winning player in centimeters.  
+winner_id: INT, foreign key referencing the player_id in the players table, uniquely identifies the winning player.  
+winner_ioc: TEXT, the IOC country code of the winning player.  
+winner_name: TEXT, the full name of the winning player.  
+winner_rank: INT, the WTA ranking of the winning player at the time of the match.  
+winner_rank_points: INT, the ranking points of the winning player.  
+winner_seed: INT, the tournament seed of the winning player (if applicable).  
+year: INT, the year in which the tournament took place.  
+！
+/// Database: wta_1  
+Table: rankings  
+This table stores historical WTA (Women's Tennis Association) player rankings.  
+ranking_date: DATE, the date when the ranking was published.  
+ranking: INT, the player's position in the WTA rankings (e.g., 1 for world No. 1).  
+player_id: INT, foreign key referencing player_id in the players table, uniquely identifies the player.  
+ranking_points: INT, the total ranking points the player had on the ranking date.  
+tours: INT, the number of tournaments counted in the ranking calculation (if applicable).  
+！
+/// Database: wta_1  
+Table: players  
+This table stores core information about tennis players in the WTA (Women's Tennis Association).  
+player_id: INT, primary key, uniquely identifies each player.  
+first_name: TEXT, the player's given/first name.  
+last_name: TEXT, the player's surname/family name.  
+hand: TEXT, the player's dominant hand (e.g., "R" for right-handed, "L" for left-handed).  
+birth_date: DATE, the player's date of birth.  
+country_code: TEXT, the country code representing the player's nationality (typically IOC or ISO code).  
